@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple image animation</title>
+    <style>
+        body {
+            text-align: center;
+            margin-top: 50px;
+        }
+        #container {
+            width: 1000px;
+            height: 200px;
+            position: relative;
+            margin: auto;
+            overflow: hidden;
+            border: 2px solid #000;
+            background-color: aliceblue;
+        }
+        #animatedImage {
+            width: 200px;
+            height: 200px;
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Simple Image Animation</h1>
+    <div id="container">
+        <img id="animatedImage" src="https://media.licdn.com/dms/image/v2/D5603AQEohVdS2E5DMg/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1677749130045?e=1766016000&v=beta&t=K68QjQuCZBkheen1pRXehegMdYfOZXoe0lHXHAc0OIg" alt="Animated Image">
+
+    <script>
+        const img = document.getElementById('animatedImage');
+        const container = document.getElementById('container');
+        let position = 0;
+        let speed = 10;
+
+        function moveImage(){
+            position += speed;
+            if (position > container.clientWidth) {
+                position = -100;
+            }
+            img.style.left = position + 'px';
+            requestAnimationFrame(moveImage);
+        }
+        moveImage();
+    </script>
+</body>
+</html>

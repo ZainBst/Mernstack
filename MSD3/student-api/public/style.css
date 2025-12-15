@@ -1,0 +1,67 @@
+:root {
+    --primary-color: #6200ea;
+    --font-main: 'Segoe UI', sans-serif;
+}
+
+body {
+    font-family: var(--font-main);
+    font-size: 1rem;
+    color: #333;
+    background-color: #77dff2;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    color: var(--primary-color);
+}
+
+p {
+    color: #f81b1b;
+}
+
+.card {
+    padding: 20px;
+    border: 1px solid #ddd;
+    margin: 10px;
+    background: rgb(103, 181, 241);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    color: #0a4072;
+}
+
+.grid_layout {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    color: #388ae8;
+}
+
+button {
+    background-color: var(--primary-color);
+    color: #FFFFFF;
+    padding: 10px 20px;
+    border: none;
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: aqua;
+}
+
+input:focus {
+    border-color: var(--primary-color);
+}
+
+@media screen and (max-width: 768px) {
+    .grid_layout {
+        grid-template-columns: 1fr;
+    }
+}
